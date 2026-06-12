@@ -20,37 +20,37 @@ const products = [
     title: "Palm Leaf Wedding Invitation",
     price: "$12.00",
     desc: "Bespoke handcrafted invite cases.",
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDzdoSDNj_WsQjpK0zsgNISxXnLfCn0oXXdaMTLypV6_d0T2SdquD1NqO0_FeTv7ytESV5IVXhfHarVZqSDCons41diyHt42oZufY0qOf384A7vMz9dl9oqQs-vW7n8doUvujdmX0_t50H1317tgS4utpxGSGRMx94AZ5hSVrbO_AbwmVK19R4Ft_-x_HEuSR2XIp-bSo90C9T54gMilU5BMy1EV_HHWodjBUZwBcXhty2-oFDKzMGcT744E8Z99v8G6AdLK0aSCMQ",
+    img: "/bouquet-basket.png",
   },
   {
     title: "Wedding Garland Pair",
     price: "$45.00",
     desc: "Eco-friendly alternative for ceremonies.",
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuA7FHOpDXq3C8zsrT9mVpWuKYoNlP_J4sYWK3YmLWSp92ngkthj9aJWvhcL0rMLetJUGdEqZvBiogOp0ZYDMkgSztseiycLH5BIRiD9DOILwTmMHx5BvscqaPNfPOpypR9D_2HWbhHLzSQ7T6m1OQdeCezhiZxAKZzvWU4iadiF-_qB_eghVApeFad7gz2Jb9Nvv0z2V8Hb1l7J1SysYYFOo245ONFDQeZF9GwxuleRbRCjrXPYWyuDYKkRxponanISltekYwhuDkY",
+    img: "/dustbin.png",
   },
   {
     title: "Palm Rose Bouquet",
     price: "$28.00",
     desc: "Everlasting sustainable florals.",
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDtfXNrXfU_Q5CiQ3rAT6NNhViMaylFr7a_rwKibQCXdtMXHG6aczSjCoapkXpY2R0mjD8b_plRFjFU_jILOmb-e09ZHkAWBV7hxbbqY9fWd61pK6oCylsAWDrp0GVN-j5fuKHrz1g8a0KXFp-QRQfBG9OMtvmRvk72jb_63nQyybf5n7h6xLGDkNUDQlruaT6nwCzgKt11UkPHrmLDcq8wGWvTBmIqaLy4OwV8jHo3E9Zxg2joSMu58M2_GHv7nVMR6CdHKwvipgU",
+    img: "/bouquet-basket.png",
   },
   {
     title: "Decorative Door Hanging",
     price: "$32.00",
     desc: "Traditional toran for auspicious entryways.",
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDMWiNYUzlcbuO9SrGH8dTWC5hvyurQ7h1X6w4OZObQUjoscADhRsKtgsPWPMt-jnVhhEvRXEQy06ouBNx246ZwJJOCdNhyv75OpsVqnlb7DlsS8i2lZ0I9VcI15CradV8vDmrC98e_1zTu291MEsmnk1TYheVif1B2K4mTb3XiImDKHaP1RB7ssGQxUwHOnFRx17KyzIjyrSqRBXoQ8H4m7dkNI-ceZajoLkrWPXjWtQOJGaa6Egewamp_bQHSPqq8Ej4HxuSaYr8",
+    img: "/bouquet-basket.png",
   },
   {
     title: "Shopping Basket",
     price: "$24.00",
     desc: "Durable woven basket for plastic-free living.",
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuC3BfL3ySgI4V7YqLLd3NCCQm0Clz3_SOf35tnaFJpZ50aDiRujg19c4tcS4U3cHV7ll8viVrTCChMe6VxeMrsOTfeafV2v9cCL6cQ6JFXEqYuLBf7pp7sh4MwqT4FtvHJKZFxYe5RgRnkYC1WTaPXiKJLctS7H31tPYfCobmKu0CGImpZvtg4pj3ggEJ8GoQpq5F7du0Wp4mr1uaXrtRj0M3az9GQOX2fwhKXYc3Ay-TOr_aRvGi4u_uaJBGuCkz-4Xoun3V9H92M",
+    img: "/dustbin.png",
   },
   {
     title: "Saree Gift Box",
     price: "$18.00",
     desc: "Luxurious eco-packaging for gifting.",
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuArAoUpSqjlUJ6haFziKSSaulHxvuat1vLNa382UrwHPgTWv-i9MRsl-1iZ1f6y8r2ajCRJecp7kIklu6DcR2OX_gpGEBCTIfogPHahQ0sCUdKFvkKXscxzqgtEx6YB6r3AaaQcDva5cHr5Ng6Jx-ed4KTJK5Df5YmK9WdYE2OQHDYPPEtRr5EL6zDTwJvQoGf-8RxAVJs8Iw5FCZ_gYgap8SlXOnvAKj6bTbpvOGPclhrDr5njp9LRAF-3yYjVpIoeSIqlc-ycI2o",
+    img: "/dustbin.png",
   },
 ];
 
@@ -73,12 +73,12 @@ const testimonials = [
 ];
 
 const instagramShots = [
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuAEaeopUkqhSBKqLR73pwtM4YqW0uxD3Y3cAGv9Wdqw1usxeltljb1e_SrdRnG11p5EuLyRR-KPWv65kdliUAqJrwhAnFpmilAuNWJjb3I9-zazX50yYvpCED3jS3wgcQiRsu_7VGU3VJyGmPx8uOpLo_BHyjwsTvKfug9BUewZ02RBgyqQ924c2yhFhqzx_C1oDmNlGlsUu3FfMwCCBnbKQRdjT6PiWAQ42xp3jUzGgkHggpeXiuw8aHOIi8Kbd0-a799kfg-dyhU",
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuC_sVo2BOjJeV5yHnLCHoEmrfiFG5Q_smOc5_or-ExzJ5yTSmtdGHgbp1mpiULor3lCpJtNPvTmQQip3D4VFfHoPCqmH7TdgWOqaVgBUw4TVIG37gITxPAysC83_135-6vlEf9bP2MSFBAUkJdrE9qFi5SdsAzRvFsnMF8s_MmeELpHi87_D8q7m5uPNu_jDCH8nk-C-gzP4hdzuaO8ZMFi91LQb1UgfSTiKR4zsQO7rgpDvPZXu90k1059CWEfR7dgfassBqLEUJo",
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuBH4kN8bo9-bdfi5UYfyLYD_pEcWg6J6uU7sbgM2a3nS_EWYtJoYDBVEQkrzZ7VmbwtvZ5CW_vv7BiAydAIxiGSoCBu4081gwVgJtnN4MbMeuBcy4K9N43gcp3yHxP4eSvvNQvLUJvm-fYVNOnDE0CbZuJNgvPXoje-ds18lpYG2Rxz9Wt4N8oxS6WSz5UIyT7pxag1eJzAU7fh4Dn1B-W7qIxx_CNSiDQQreq4ry3x5rhV-GXeX5jlAqGNeCxCv30187IVaDqD8GI",
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuAGUJ21AQVZnyuQ6N1sONvYHLl8r1CfsHapXF7Xdkhf9DA_GB5OlqAHRGS0_0wUIeUAN4LwO7Dzuzxto8TFy7XctYOGRAPcJ8caZn3VjpGl5vlyvYhvzxamL7JJaSLUxbDzgoEHitZoxJOC-AgpV8NuN4ncByVtZoA9WJBT-yFeHETBU78KeXzCLKBOg71BMGTfn7GBy-SUgLxfT-GAso04welNXnjYcDB2Brs0OXZBRZzTbRz6WK5AGR__u05JOIikUqQh84dPn80",
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuCcvsXJlg2h78_2doGQxZLRucvq149MJ5zwgX2oTJel9xOvNYLMIgmVQRLxjGn8D2sRUkIpMTe63Ste7C_B-0F-R6JuTSjg3uDeHIXhi3kXyzSBMhyMMmnte_Pq5-e4_Yc5uSCQkkHqGC2viCLzipohjLm10aDAPq_bHZ_qHmLmqDYR5igTyoBYcIulbD7Q1Ef_4K4uEXLwSlyoQW5ebZvDR160VvIhEFzGSqNdelqY4Jb6fSGH1tVJF8MhowGlosUScXuOAWXhC3w",
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuAJ-rFaKL-WvDm50Qf8zx8_t1wo6_MssLZ2YBmf5W3BhW3-FtyvOc8CtBOi62Bia3U9MbR896dG4J9PH3fKqqYWO3EJ9cjGieidkkooEO1_yFj5B-FnHOzI45FpBe8rpirlUa5bHVogHjp7yMi8wY0C-eiPa9wlpFJtgfJA8S3xTVhBdlLfV_qpGUyZg1DKY4HH1KY4A0rNI11LfJlLuCgMBCWTo1AnceVBwSKzf-i3bVXB2znkMD4cGbuKj3lKRKOC6mpcMzDRaIc",
+  "/bouquet-basket.png",
+  "/dustbin.png",
+  "/bouquet-basket.png",
+  "/dustbin.png",
+  "/bouquet-basket.png",
+  "/dustbin.png",
 ];
 
 function CategoryCard({
@@ -119,8 +119,10 @@ export default function Index() {
   return (
     <div className="bg-background text-on-surface">
       {/* TopNav */}
-      <nav className="fixed top-0 inset-x-0 z-50 mx-auto flex max-w-[1280px] items-center justify-between bg-transparent px-margin-mobile py-md md:px-margin-desktop">
-        <div className="font-display text-[28px] font-semibold text-primary">EcoTribers</div>
+      <nav className="fixed top-0 inset-x-0 z-50 flex items-center justify-between bg-transparent px-6 py-md md:px-12">
+        <div className="flex items-center gap-sm">
+          <img src="/Logo.png" alt="EcoTribers Logo" className="h-20 w-auto object-contain" />
+        </div>
         <div className="hidden items-center gap-lg md:flex">
           <a
             href="#"
@@ -138,7 +140,7 @@ export default function Index() {
             </a>
           ))}
         </div>
-        <div className="flex items-center gap-md text-primary">
+        {/* <div className="flex items-center gap-md text-primary">
           <button className="p-sm transition-transform active:scale-95">
             <Icon name="shopping_bag" />
           </button>
@@ -148,7 +150,7 @@ export default function Index() {
           <button className="p-sm md:hidden">
             <Icon name="menu" />
           </button>
-        </div>
+        </div> */}
       </nav>
 
       <main>
@@ -158,7 +160,7 @@ export default function Index() {
             <img
               className="h-full w-full object-cover"
               alt="Handcrafted palm leaf decor in a sunlit minimalist living room"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBInGCGQ-wmgzPzL6Nty-g7kshEiMLC8iApiS5P87B-UwdwvNPt_HPkkcqMnj64ONqmqZ1UI1hs2xBkpGV4U-eoOQ59dmuaYnT2jEB6tuWN3Un3vD59_YDWMNOUYLjA352sTV4lU-rx6cJUVYIajmzPG2aAmjPSBAUPkXHwVJQKNppeUFm2b7_S9Btk89y2Qb5mtDBDaAVEObmzBJTtR5n0JM_v4pjSPD0Pi7vQE4AMXftBLFGfkQlDQxn7og3E6qK2GMwwV42TbMU"
+              src="/bouquet-basket.png"
             />
             <div className="hero-gradient absolute inset-0" />
           </div>
@@ -234,31 +236,31 @@ export default function Index() {
               title="Wedding Collection"
               cta="Discover Wedding"
               desc="Timeless sustainable accessories for your special day."
-              img="https://lh3.googleusercontent.com/aida-public/AB6AXuCkTbmvMW8_RPjLQhXtnPQEhpwTdi5CrkqwIvslkX_YZeI9MwAh7uz4gf6k4oQseVY908bJj-CN4VNSshi8cAsvUuYlGMxjKi-7r1432des_v63-Ax66WvQz1y8o0xIANIZUiHmLEm-KhuOcSnkfaFCYVgy8dvv-Jo-ehY-iK5M83ihhIbGYYsXyGFPNoSgE7u73tlaMp9w6UHSJJSK-4YkAHXlLyunqqj4WV8ER8IAMiUD8IE5L1tc6CgTEE3vqPZkB2oGHPd-yWQ"
+              img="/bouquet-basket.png"
             />
             <CategoryCard
               span="md:col-span-4 aspect-[3/4] md:aspect-auto"
               title="Home Décor"
               cta="Explore Décor"
-              img="https://lh3.googleusercontent.com/aida-public/AB6AXuAIVezLyXlWsM3ewKQsDlEU5lj_NUJKYdzDBFW4LZKQdm38wljNuUj9Ply_4FiGMK7-h9qogcflmXvFEOZlaSVqsWnlrvRjXeHbY_DymyS9EYWdccIM0H7U2OS-zh6XXtbdCnQ8LeKt0fQzQseAqnYVBBIbKkDjePYPAvxFBduoY7Xh9SAGRgGZbPiOc6FvwBbb1W-fZTnSxcoPTPqmE5VCbP119qRZGZkoVpmEvOB-K9tKXMx3L4C5C9lwEzTPfNhvJ13jObSoISY"
+              img="/dustbin.png"
             />
             <CategoryCard
               span="md:col-span-4 aspect-square"
               title="Pooja Essentials"
               cta="Shop Tradition"
-              img="https://lh3.googleusercontent.com/aida-public/AB6AXuBTf3kMlKFWWabGddgdWnkSVhbjS56ClO264eCDxUsn0JjtCOGHuIT6EXVFFu6bfhzCfkV4jGWgo9IgQs30kydNMWJGBgi38aFoB0es0yl43zKL6l_Lt3fq_H_xWK2zSfsLP0wmrecQYEhEDaKJj5m11x7QoHs4JYtYhlEwp5MZ26INiyl8VINonrWntlq_EwRrrhGg0442GTNDt6q4XbxaUZqaobH76gsVGMXKvfeWbXkI7QFFl2DMtkq8MaDVCemr_jzy7TXqkT8"
+              img="/bouquet-basket.png"
             />
             <CategoryCard
               span="md:col-span-4 aspect-square"
               title="Storage & Organizers"
               cta="Get Organized"
-              img="https://lh3.googleusercontent.com/aida-public/AB6AXuCPceLgjvTvDoWHJd4O0DsfmLHT8N5L4WKWURq-ZzfNzMrpSQtjImuRneuBLTI86ZDubs_GfwEtEp40wltajEoKTm9YwTB2UmJgpo1mpD8-6SualUy6GBh-aQzpUw0sZ7uHbEmZRS9Gq_pAHbtZDgUB7jTtxiiXdRiWqm202eDcIprL6AyGR-5pnWDM7FsQ55ykpBFWOonB2GVZ5Pxrd40BW8vGNl6xXYAeZ0RkCXSNqZTTduCpyPe-jCD15sU8wudhSXEKMTHGhZA"
+              img="/bouquet-basket.png"
             />
             <CategoryCard
               span="md:col-span-4 aspect-square"
               title="Gifts & Accessories"
               cta="Gift Responsibly"
-              img="https://lh3.googleusercontent.com/aida-public/AB6AXuBu8ZpIeOtwKhH3EPyo0egWmDZs-NTzSWw2DPwCkY_OegkWQqjG7oFfI1Nt31GY7Clq9HwVs66q0SrNo7CkxiIWGiRFEKAMyDsFkIj76ofPJPn3hQOTYH83nqxxZThXU8XWb7Q3b1RfW-5FSnHb-dwjIbhWhniDLrjYjS366GApgc0ZSBYNFHldBYQTOvLlCRr3j0uSOE3czjqeSnKEWzFcUYrjhTDTIb7Gr7XtyskkNcrP_5mxesPGm2Svwdz2P4Cx21fujsqKiik"
+              img="/dustbin.png"
             />
           </div>
         </section>
@@ -380,7 +382,7 @@ export default function Index() {
               <img
                 className="h-full w-full object-cover"
                 alt="Artisan hands weaving a palm leaf basket"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0hVRqJVzKkinZ8qSzdJS-s9c8zXOpiKHyQhO7tyuH0fcvxW-HjDBssqD6Q6C9qB2kSmKlaKmOPzEEUsMnRSmcwilw9xhEMkmeBHphXtay8oxoHGnz6yWBYE1xuvR8MndVLBaFgsKfXBMeziNJF_oubl0AEk7yFSD8a5FQlTClOHp3tEp28DZgIXiOVLZjAcoV8xyFHWaNyaKi49-9ctt4bgDlrXnpKyyYV6SRHpWMXlC3vL33Tn_FIn080xcM-eGQAUY9HkF4z24"
+                src="/dustbin.png"
               />
             </div>
             <div>
