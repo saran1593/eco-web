@@ -318,7 +318,7 @@ export default function PageContent() {
         style={{
           backgroundColor:
             activeSection || menuOpen
-              ? "rgba(253, 249, 239, 0.95)"
+              ? "rgba(253, 249, 239, 0.6)"
               : "transparent",
           backdropFilter: activeSection || menuOpen ? "blur(10px)" : "none",
           borderBottom:
