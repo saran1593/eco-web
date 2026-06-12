@@ -15,7 +15,8 @@ const products: (Product & {
     id: 1,
     category: "Invitation Card",
     name: "Nature-Inspired Invitation Card",
-    description: "Crafted from authentic palm leaves with timeless tradition. A unique blend of nature, culture, and elegance.",
+    description:
+      "Crafted from authentic palm leaves with timeless tradition. A unique blend of nature, culture, and elegance.",
     badge: "New Product",
     image: "/bouquet-basket.png",
   },
@@ -23,28 +24,32 @@ const products: (Product & {
     id: 2,
     category: "Garland",
     name: "Garland Pair",
-    description: "Lightweight and easy to hold, making it ideal for ceremonies and photos.",
+    description:
+      "Lightweight and easy to hold, making it ideal for ceremonies and photos.",
     image: "/dustbin.png",
   },
   {
     id: 3,
     category: "Wedding Bouquet",
     name: "Wedding Bouquet Pair",
-    description: "Designed to complement traditional ceremonies, it enhances every moment with charm and grace.",
+    description:
+      "Designed to complement traditional ceremonies, it enhances every moment with charm and grace.",
     image: "/bouquet-basket.png",
   },
   {
     id: 4,
     category: "Decorations",
     name: "Ring Parrot",
-    description: "Colorful handcrafted palm leaf parrot hanging designed with elegant rings.",
+    description:
+      "Colorful handcrafted palm leaf parrot hanging designed with elegant rings.",
     image: "/dustbin.png",
   },
   {
     id: 5,
     category: "Decorations",
     name: "Door Hanging Pair",
-    description: "Traditional palm leaf door hanging decor with floral patterns and natural textures.",
+    description:
+      "Traditional palm leaf door hanging decor with floral patterns and natural textures.",
     size: "4 Feet",
     image: "/bouquet-basket.png",
   },
@@ -52,21 +57,24 @@ const products: (Product & {
     id: 6,
     category: "Handmade Art",
     name: "Lotus with Flower Base",
-    description: "Elegance inspired by lotus beauty with a premium festive feel.",
+    description:
+      "Elegance inspired by lotus beauty with a premium festive feel.",
     image: "/dustbin.png",
   },
   {
     id: 7,
     category: "Handmade Art",
     name: "Parrot Strings on Ring",
-    description: "Colorful parrots full of positivity and traditional creativity.",
+    description:
+      "Colorful parrots full of positivity and traditional creativity.",
     image: "/bouquet-basket.png",
   },
   {
     id: 8,
     category: "Handmade Art",
     name: "Parrot Car Decor",
-    description: "A handmade touch that turns every ride into a beautiful vibe.",
+    description:
+      "A handmade touch that turns every ride into a beautiful vibe.",
     image: "/dustbin.png",
   },
   {
@@ -89,7 +97,8 @@ const products: (Product & {
     id: 11,
     category: "Pooja",
     name: "Return Gift Tray",
-    description: "Traditional pooja essentials with purity, positivity and devotion.",
+    description:
+      "Traditional pooja essentials with purity, positivity and devotion.",
     sizes: ["15Lx13Wx4H", "16Lx14Wx4H"],
     image: "/bouquet-basket.png",
   },
@@ -167,15 +176,18 @@ const products: (Product & {
 
 const testimonials = [
   {
-    quote: "The palm leaf invitation boxes were the highlight of our wedding. Our guests loved that they were sustainable and could be reused. Truly premium quality!",
+    quote:
+      "The palm leaf invitation boxes were the highlight of our wedding. Our guests loved that they were sustainable and could be reused. Truly premium quality!",
     author: "— Ananya S., Bangalore",
   },
   {
-    quote: "Finding plastic-free storage that looks this good is a game changer. The organizers fit perfectly in my modern home décor. Highly recommended for home lovers.",
+    quote:
+      "Finding plastic-free storage that looks this good is a game changer. The organizers fit perfectly in my modern home décor. Highly recommended for home lovers.",
     author: "— Marcus T., London",
   },
   {
-    quote: "Ordered 500 gift boxes for our corporate gala. The custom branding was subtle and professional. The EcoTribers team was fantastic to work with!",
+    quote:
+      "Ordered 500 gift boxes for our corporate gala. The custom branding was subtle and professional. The EcoTribers team was fantastic to work with!",
     author: "— Sarah L., Event Planner",
   },
 ];
@@ -190,9 +202,13 @@ const instagramShots = [
 ];
 
 /* ─── Icon helper ────────────────────────────────────────────────────────── */
-const Icon = ({ name, className = "" }: { name: string; className?: string }) => (
-  <span className={`material-symbols-outlined ${className}`}>{name}</span>
-);
+const Icon = ({
+  name,
+  className = "",
+}: {
+  name: string;
+  className?: string;
+}) => <span className={`material-symbols-outlined ${className}`}>{name}</span>;
 
 /* ─── CategoryCard ───────────────────────────────────────────────────────── */
 function CategoryCard({
@@ -218,7 +234,9 @@ function CategoryCard({
         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
       />
       <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/60 to-transparent p-xl">
-        <h3 className="font-display text-2xl font-semibold text-white md:text-[28px]">{title}</h3>
+        <h3 className="font-display text-2xl font-semibold text-white md:text-[28px]">
+          {title}
+        </h3>
         {desc && <p className="mb-md max-w-md text-white/80">{desc}</p>}
         <button
           onClick={onEnquire}
@@ -234,10 +252,10 @@ function CategoryCard({
 /* ─── Nav config ────────────────────────────────────────────────────────── */
 const NAV_ITEMS = [
   { label: "Collections", sectionId: "collections" },
-  { label: "Products",    sectionId: "products" },
-  { label: "About Us",    sectionId: "our-story" },
+  { label: "Products", sectionId: "products" },
+  { label: "About Us", sectionId: "our-story" },
   { label: "Bulk Orders", sectionId: "bulk-orders" },
-  { label: "Contact",     sectionId: "contact" },
+  { label: "Contact", sectionId: "contact" },
 ] as const;
 
 export default function PageContent() {
@@ -297,17 +315,28 @@ export default function PageContent() {
       {/* TopNav */}
       <nav
         className="fixed top-0 inset-x-0 z-50 flex flex-col pl-2 pr-6 py-0.5 md:pl-0 md:px-12 transition-colors duration-300"
-        style={{ 
-          backgroundColor: activeSection || menuOpen ? "rgba(253, 249, 239, 0.95)" : "transparent", 
+        style={{
+          backgroundColor:
+            activeSection || menuOpen
+              ? "rgba(253, 249, 239, 0.95)"
+              : "transparent",
           backdropFilter: activeSection || menuOpen ? "blur(10px)" : "none",
-          borderBottom: activeSection || menuOpen ? "1px solid var(--md-sys-color-outline-variant, rgba(0,0,0,0.1))" : "none"
+          borderBottom:
+            activeSection || menuOpen
+              ? "1px solid var(--md-sys-color-outline-variant, rgba(0,0,0,0.1))"
+              : "none",
         }}
       >
         <div className="flex w-full items-center justify-between">
           <div className="flex items-center gap-sm">
-            <img src="/Logo.png" alt="EcoTribers Logo" className="h-20 w-auto object-contain cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
+            <img
+              src="/Logo.png"
+              alt="EcoTribers Logo"
+              className="h-20 w-auto object-contain cursor-pointer transition-transform duration-200 hover:scale-105"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            />
           </div>
-          
+
           {/* Hamburger Icon */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
@@ -378,8 +407,8 @@ export default function PageContent() {
                 Handcrafted Sustainability Inspired By Tradition
               </h1>
               <p className="mb-xl text-lg leading-relaxed text-on-surface-variant">
-                Discover beautifully crafted palm leaf products for gifting, weddings, home décor,
-                pooja essentials, and everyday living.
+                Discover beautifully crafted palm leaf products for gifting,
+                weddings, home décor, pooja essentials, and everyday living.
               </p>
               <div className="flex flex-col gap-md sm:flex-row">
                 <button
@@ -423,7 +452,10 @@ export default function PageContent() {
         </section>
 
         {/* Category Showcase */}
-        <section id="collections" className="mx-auto max-w-[1280px] px-margin-mobile py-xxl md:px-margin-desktop">
+        <section
+          id="collections"
+          className="mx-auto max-w-[1280px] px-margin-mobile py-xxl md:px-margin-desktop"
+        >
           <div className="mb-xl flex items-end justify-between">
             <div>
               <h2 className="font-display text-[28px] font-semibold md:text-[40px]">
@@ -489,16 +521,34 @@ export default function PageContent() {
             </h2>
             <div className="grid grid-cols-1 gap-xl md:grid-cols-4">
               {[
-                ["nature_people", "Sustainable Materials", "Ethically sourced palm leaves that are 100% biodegradable and organic."],
-                ["brush", "Artisan Crafted", "Every piece is hand-woven by local artisans using age-old techniques."],
-                ["auto_awesome", "Reusable & Durable", "Designed for longevity, bridging the gap between beauty and utility."],
-                ["temple_hindu", "Cultural Heritage", "Preserving traditional crafts for the modern conscientious lifestyle."],
+                [
+                  "nature_people",
+                  "Sustainable Materials",
+                  "Ethically sourced palm leaves that are 100% biodegradable and organic.",
+                ],
+                [
+                  "brush",
+                  "Artisan Crafted",
+                  "Every piece is hand-woven by local artisans using age-old techniques.",
+                ],
+                [
+                  "auto_awesome",
+                  "Reusable & Durable",
+                  "Designed for longevity, bridging the gap between beauty and utility.",
+                ],
+                [
+                  "temple_hindu",
+                  "Cultural Heritage",
+                  "Preserving traditional crafts for the modern conscientious lifestyle.",
+                ],
               ].map(([icon, title, desc]) => (
                 <div key={title} className="flex flex-col items-center">
                   <div className="mb-md flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
                     <Icon name={icon} className="!text-4xl text-primary" />
                   </div>
-                  <h4 className="mb-xs font-display text-2xl font-semibold">{title}</h4>
+                  <h4 className="mb-xs font-display text-2xl font-semibold">
+                    {title}
+                  </h4>
                   <p className="text-on-surface-variant">{desc}</p>
                 </div>
               ))}
@@ -507,7 +557,10 @@ export default function PageContent() {
         </section>
 
         {/* Featured Products */}
-        <section id="products" className="mx-auto max-w-[1280px] px-margin-mobile py-xxl md:px-margin-desktop">
+        <section
+          id="products"
+          className="mx-auto max-w-[1280px] px-margin-mobile py-xxl md:px-margin-desktop"
+        >
           <h2 className="mb-xl text-center font-display text-[28px] font-semibold md:text-[40px]">
             Signature Creations
           </h2>
@@ -534,18 +587,25 @@ export default function PageContent() {
                 </div>
                 <div className="flex flex-1 flex-col p-md">
                   <div className="mb-xs flex items-start justify-between gap-1">
-                    <h3 className="font-body text-base font-semibold leading-snug">{p.name}</h3>
+                    <h3 className="font-body text-base font-semibold leading-snug">
+                      {p.name}
+                    </h3>
                     {p.size && (
                       <span className="shrink-0 rounded border border-outline-variant px-xs py-[2px] text-[10px] text-on-surface-variant">
                         {p.size}
                       </span>
                     )}
                   </div>
-                  <p className="mb-sm text-xs text-on-surface-variant line-clamp-2">{p.description}</p>
+                  <p className="mb-sm text-xs text-on-surface-variant line-clamp-2">
+                    {p.description}
+                  </p>
                   {p.sizes && (
                     <div className="mb-sm flex flex-wrap gap-xs">
                       {p.sizes.map((s) => (
-                        <span key={s} className="rounded border border-outline-variant px-xs py-[2px] text-[10px] text-on-surface-variant">
+                        <span
+                          key={s}
+                          className="rounded border border-outline-variant px-xs py-[2px] text-[10px] text-on-surface-variant"
+                        >
                           {s}
                         </span>
                       ))}
@@ -591,7 +651,9 @@ export default function PageContent() {
                 ["Ancient", "Preserves Craftsmanship"],
               ].map(([num, label]) => (
                 <div key={label}>
-                  <div className="mb-xs font-display text-4xl font-bold md:text-[56px]">{num}</div>
+                  <div className="mb-xs font-display text-4xl font-bold md:text-[56px]">
+                    {num}
+                  </div>
                   <p className="text-xs uppercase tracking-widest text-on-primary-container">
                     {label}
                   </p>
@@ -602,7 +664,10 @@ export default function PageContent() {
         </section>
 
         {/* Our Story */}
-        <section id="our-story" className="mx-auto max-w-[1280px] px-margin-mobile py-xxl md:px-margin-desktop">
+        <section
+          id="our-story"
+          className="mx-auto max-w-[1280px] px-margin-mobile py-xxl md:px-margin-desktop"
+        >
           <div className="grid grid-cols-1 items-center gap-xxl md:grid-cols-2">
             <div className="aspect-[4/5] overflow-hidden rounded-xl md:aspect-auto md:h-full">
               <img
@@ -619,15 +684,15 @@ export default function PageContent() {
                 From Palm Leaves to Purpose
               </h2>
               <p className="mb-md text-lg leading-relaxed text-on-surface-variant">
-                EcoTribers was born from a desire to bridge the gap between traditional rural
-                craftsmanship and the modern demand for sustainability. We empower artisan
-                communities to transform naturally shed palm leaves into high-end lifestyle
-                products.
+                EcoTribers was born from a desire to bridge the gap between
+                traditional rural craftsmanship and the modern demand for
+                sustainability. We empower artisan communities to transform
+                naturally shed palm leaves into high-end lifestyle products.
               </p>
               <p className="mb-xl text-lg leading-relaxed text-on-surface-variant">
-                Every weave tells a story of heritage, every product supports a family, and every
-                purchase chooses the planet over plastic. Join us in our journey to make sustainable
-                living a premium heritage.
+                Every weave tells a story of heritage, every product supports a
+                family, and every purchase chooses the planet over plastic. Join
+                us in our journey to make sustainable living a premium heritage.
               </p>
               <button
                 id="meet-artisans"
@@ -657,7 +722,9 @@ export default function PageContent() {
                       <Icon key={i} name="star" />
                     ))}
                   </div>
-                  <p className="mb-xl italic text-on-surface-variant">{t.quote}</p>
+                  <p className="mb-xl italic text-on-surface-variant">
+                    {t.quote}
+                  </p>
                   <div className="text-sm font-semibold">{t.author}</div>
                 </div>
               ))}
@@ -666,15 +733,19 @@ export default function PageContent() {
         </section>
 
         {/* Bulk Orders */}
-        <section id="bulk-orders" className="mx-auto max-w-[1000px] px-margin-mobile py-xxl">
+        <section
+          id="bulk-orders"
+          className="mx-auto max-w-[1000px] px-margin-mobile py-xxl"
+        >
           <div className="flex flex-col items-center gap-xl rounded-xl bg-tertiary-fixed p-xl text-on-tertiary-fixed md:flex-row md:p-xxl">
             <div className="flex-1">
               <h2 className="mb-md font-display text-[28px] font-semibold md:text-[40px]">
                 Need 100+ Pieces?
               </h2>
               <p className="mb-xl text-lg opacity-90">
-                Custom branding and wholesale pricing available for weddings, corporate gifting, and
-                large events. Our artisans are ready for your grand vision.
+                Custom branding and wholesale pricing available for weddings,
+                corporate gifting, and large events. Our artisans are ready for
+                your grand vision.
               </p>
               <button
                 id="request-bulk-pricing"
@@ -693,7 +764,9 @@ export default function PageContent() {
         {/* Instagram */}
         <section className="py-xxl">
           <div className="mx-auto mb-lg flex max-w-[1280px] items-center justify-between px-margin-mobile md:px-margin-desktop">
-            <h2 className="font-display text-2xl font-semibold md:text-[28px]">@EcoTribers_Home</h2>
+            <h2 className="font-display text-2xl font-semibold md:text-[28px]">
+              @EcoTribers_Home
+            </h2>
             <a
               id="follow-journey"
               href="https://www.instagram.com/ecotribers/"
@@ -751,7 +824,9 @@ export default function PageContent() {
           </div>
 
           <div>
-            <h4 className="mb-lg text-sm font-semibold uppercase tracking-wider">Shop</h4>
+            <h4 className="mb-lg text-sm font-semibold uppercase tracking-wider">
+              Shop
+            </h4>
             <ul className="flex flex-col gap-sm text-sm">
               {["Shop All", "Weddings", "Home Decor", "Organizers"].map((l) => (
                 <li key={l}>
@@ -767,7 +842,9 @@ export default function PageContent() {
           </div>
 
           <div>
-            <h4 className="mb-lg text-sm font-semibold uppercase tracking-wider">Explore</h4>
+            <h4 className="mb-lg text-sm font-semibold uppercase tracking-wider">
+              Explore
+            </h4>
             <ul className="flex flex-col gap-sm text-sm">
               {NAV_ITEMS.map(({ label, sectionId }) => (
                 <li key={sectionId}>
@@ -783,16 +860,29 @@ export default function PageContent() {
           </div>
 
           <div>
-            <h4 className="mb-lg text-sm font-semibold uppercase tracking-wider">Get in Touch</h4>
+            <h4 className="mb-lg text-sm font-semibold uppercase tracking-wider">
+              Get in Touch
+            </h4>
             <ul className="flex flex-col gap-sm text-sm text-on-surface-variant">
               <li className="flex items-center gap-sm">
-                <img src="/mail.png" alt="Email" className="w-5 h-5 object-contain shrink-0" />
-                <a href="mailto:ecotriberss@gmail.com" className="hover:text-primary transition-colors duration-200 cursor-pointer break-all">
+                <img
+                  src="/mail.png"
+                  alt="Email"
+                  className="w-5 h-5 object-contain shrink-0"
+                />
+                <a
+                  href="mailto:ecotriberss@gmail.com"
+                  className="hover:text-primary transition-colors duration-200 cursor-pointer break-all"
+                >
                   ecotriberss@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-sm">
-                <img src="/whatsapp.png" alt="WhatsApp" className="w-5 h-5 object-contain shrink-0" />
+                <img
+                  src="/whatsapp.png"
+                  alt="WhatsApp"
+                  className="w-5 h-5 object-contain shrink-0"
+                />
                 <a
                   href="https://wa.me/919345791262"
                   target="_blank"
@@ -803,7 +893,11 @@ export default function PageContent() {
                 </a>
               </li>
               <li className="flex items-center gap-sm">
-                <img src="/insta-logo.png" alt="Instagram" className="w-5 h-5 object-contain shrink-0" />
+                <img
+                  src="/insta-logo.png"
+                  alt="Instagram"
+                  className="w-5 h-5 object-contain shrink-0"
+                />
                 <a
                   href="https://www.instagram.com/ecotribers/"
                   target="_blank"
@@ -819,10 +913,19 @@ export default function PageContent() {
 
         <div className="flex w-full flex-col items-center justify-between gap-md border-t border-outline-variant px-6 py-lg md:flex-row md:px-12">
           <p className="text-xs text-on-surface-variant">
-            &copy; {new Date().getFullYear()} EcoTribers. Premium Sustainable Heritage.
+            &copy; {new Date().getFullYear()} EcoTribers. Premium Sustainable
+            Heritage.
           </p>
           <div className="flex text-xs text-on-surface-variant">
-            @ Powered by&nbsp;<a href="https://agiletribers.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline transition-colors duration-200 cursor-pointer">Agiletribers</a>
+            @ Powered by&nbsp;
+            <a
+              href="https://agiletribers.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline transition-colors duration-200 cursor-pointer"
+            >
+              Agiletribers
+            </a>
           </div>
         </div>
       </footer>

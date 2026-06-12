@@ -3,12 +3,24 @@
 import { useState } from "react";
 import EnquiryModal, { type Product } from "./EnquiryModal";
 
-const Icon = ({ name, className = "" }: { name: string; className?: string }) => (
-  <span className={`material-symbols-outlined ${className}`}>{name}</span>
-);
+const Icon = ({
+  name,
+  className = "",
+}: {
+  name: string;
+  className?: string;
+}) => <span className={`material-symbols-outlined ${className}`}>{name}</span>;
+
+interface ExtendedProduct extends Product {
+  image?: string;
+  badge?: string;
+  description?: string;
+  sizes?: string[];
+  size?: string;
+}
 
 interface ProductsClientProps {
-  products: Product[];
+  products: ExtendedProduct[];
 }
 
 export default function ProductsClient({ products }: ProductsClientProps) {
@@ -30,13 +42,13 @@ export default function ProductsClient({ products }: ProductsClientProps) {
           >
             <div className="relative aspect-[3/4] overflow-hidden bg-surface-variant">
               <img
-                src={(p as any).image}
+                src={p.image}
                 alt={p.name}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              {"badge" in p && (p as any).badge && (
+              {p.badge && (
                 <span className="absolute left-sm top-sm rounded-full bg-primary px-sm py-xs text-[10px] font-bold uppercase tracking-wider text-on-primary">
-                  {(p as any).badge}
+                  {p.badge}
                 </span>
               )}
               <span className="absolute right-sm top-sm rounded-full bg-black/50 px-sm py-xs text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
@@ -44,13 +56,15 @@ export default function ProductsClient({ products }: ProductsClientProps) {
               </span>
             </div>
             <div className="p-md">
-              <h3 className="mb-xs font-body text-base font-semibold leading-snug">{p.name}</h3>
+              <h3 className="mb-xs font-body text-base font-semibold leading-snug">
+                {p.name}
+              </h3>
               <p className="mb-sm text-xs text-on-surface-variant line-clamp-2">
-                {(p as any).description}
+                {p.description}
               </p>
-              {"sizes" in p && (p as any).sizes ? (
+              {p.sizes ? (
                 <div className="mb-sm flex flex-wrap gap-xs">
-                  {((p as any).sizes as string[]).map((s: string) => (
+                  {p.sizes.map((s: string) => (
                     <span
                       key={s}
                       className="rounded border border-outline-variant px-xs py-[2px] text-[10px] text-on-surface-variant"
@@ -59,10 +73,10 @@ export default function ProductsClient({ products }: ProductsClientProps) {
                     </span>
                   ))}
                 </div>
-              ) : "size" in p && (p as any).size ? (
+              ) : p.size ? (
                 <div className="mb-sm">
                   <span className="rounded border border-outline-variant px-xs py-[2px] text-[10px] text-on-surface-variant">
-                    {(p as any).size}
+                    {p.size}
                   </span>
                 </div>
               ) : null}

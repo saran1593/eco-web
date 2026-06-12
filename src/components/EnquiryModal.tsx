@@ -18,9 +18,13 @@ interface EnquiryModalProps {
 }
 
 /* ─── Helpers ────────────────────────────────────────────────────────────── */
-const Icon = ({ name, className = "" }: { name: string; className?: string }) => (
-  <span className={`material-symbols-outlined ${className}`}>{name}</span>
-);
+const Icon = ({
+  name,
+  className = "",
+}: {
+  name: string;
+  className?: string;
+}) => <span className={`material-symbols-outlined ${className}`}>{name}</span>;
 
 /* ─── Component ──────────────────────────────────────────────────────────── */
 export default function EnquiryModal({
@@ -58,7 +62,10 @@ export default function EnquiryModal({
   /* Close dropdown on outside click */
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
         setDropdownOpen(false);
       }
     };
@@ -69,12 +76,16 @@ export default function EnquiryModal({
   /* Trap scroll when open */
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
   /* Keyboard close */
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, [onClose]);
@@ -84,7 +95,11 @@ export default function EnquiryModal({
     setSelectedIds((prev) => {
       if (prev.includes(id)) {
         const next = prev.filter((x) => x !== id);
-        setQuantities((q) => { const copy = { ...q }; delete copy[id]; return copy; });
+        setQuantities((q) => {
+          const copy = { ...q };
+          delete copy[id];
+          return copy;
+        });
         return next;
       }
       setQuantities((q) => ({ ...q, [id]: "" }));
@@ -97,12 +112,14 @@ export default function EnquiryModal({
     const errs: Record<string, string> = {};
     if (!name.trim()) errs.name = "Name is required.";
     if (!location.trim()) errs.location = "Location is required.";
-    if (selectedIds.length === 0) errs.products = "Please select at least one product.";
+    if (selectedIds.length === 0)
+      errs.products = "Please select at least one product.";
     selectedIds.forEach((id) => {
       const qty = quantities[id] ?? "";
       const product = products.find((p) => p.id === id);
       if (!qty || isNaN(Number(qty)) || Number(qty) <= 0)
-        errs[`qty_${id}`] = `Enter a valid quantity for ${product?.name ?? "product"}.`;
+        errs[`qty_${id}`] =
+          `Enter a valid quantity for ${product?.name ?? "product"}.`;
     });
     if (!reason.trim()) errs.reason = "Please share your reason for purchase.";
     if (!mobile.trim()) errs.mobile = "Mobile number is required.";
@@ -114,7 +131,10 @@ export default function EnquiryModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errs = validate();
-    if (Object.keys(errs).length > 0) { setErrors(errs); return; }
+    if (Object.keys(errs).length > 0) {
+      setErrors(errs);
+      return;
+    }
     setErrors({});
     setIsSubmitting(true);
 
@@ -122,23 +142,26 @@ export default function EnquiryModal({
       type: "enquiry",
       name,
       location,
-      products: selectedProducts.map(p => ({
+      products: selectedProducts.map((p) => ({
         name: p.name,
-        qty: quantities[p.id] || "1"
+        qty: quantities[p.id] || "1",
       })),
       reason,
-      mobile
+      mobile,
     };
 
     try {
-      await fetch("https://script.google.com/macros/s/AKfycbzpueATo2Hht3y8x6_jT8qSDBjca0opDyqUkVlIlDN0hThA9pMyvTlBsRqQOx-jB1hV/exec", {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "application/json",
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbzpueATo2Hht3y8x6_jT8qSDBjca0opDyqUkVlIlDN0hThA9pMyvTlBsRqQOx-jB1hV/exec",
+        {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
         },
-        body: JSON.stringify(payload),
-      });
+      );
       setSubmitted(true);
     } catch (error) {
       console.error("Submission error", error);
@@ -148,8 +171,13 @@ export default function EnquiryModal({
   };
 
   const handleReset = () => {
-    setName(""); setLocation(""); setSelectedIds([]); setQuantities({});
-    setReason(""); setMobile(""); setErrors({});
+    setName("");
+    setLocation("");
+    setSelectedIds([]);
+    setQuantities({});
+    setReason("");
+    setMobile("");
+    setErrors({});
     setSubmitted(false);
   };
 
@@ -172,7 +200,9 @@ export default function EnquiryModal({
         backdropFilter: "blur(6px)",
         WebkitBackdropFilter: "blur(6px)",
       }}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       role="dialog"
       aria-modal="true"
       aria-label="Enquiry Form"
@@ -197,7 +227,8 @@ export default function EnquiryModal({
         <div
           className="flex items-center justify-between px-6 py-4"
           style={{
-            background: "linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%)",
+            background:
+              "linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%)",
           }}
         >
           <div>
@@ -236,13 +267,19 @@ export default function EnquiryModal({
               </div>
               <h3
                 className="text-2xl font-semibold"
-                style={{ fontFamily: "var(--font-display)", color: "var(--primary)" }}
+                style={{
+                  fontFamily: "var(--font-display)",
+                  color: "var(--primary)",
+                }}
               >
                 Enquiry Submitted!
               </h3>
-              <p style={{ color: "var(--on-surface-variant)" }} className="text-sm leading-relaxed">
-                Thank you, <strong>{name}</strong>! We've received your enquiry and will reach
-                out to <strong>{mobile}</strong> shortly.
+              <p
+                style={{ color: "var(--on-surface-variant)" }}
+                className="text-sm leading-relaxed"
+              >
+                Thank you, <strong>{name}</strong>! We've received your enquiry
+                and will reach out to <strong>{mobile}</strong> shortly.
               </p>
               <button
                 id="enquiry-new-enquiry"
@@ -254,35 +291,59 @@ export default function EnquiryModal({
               </button>
             </div>
           ) : (
-            <form id="enquiry-form" onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+            <form
+              id="enquiry-form"
+              onSubmit={handleSubmit}
+              noValidate
+              className="flex flex-col gap-5"
+            >
               {/* Name */}
-              <Field label="Name" required error={errors.name} id="enquiry-name">
+              <Field
+                label="Name"
+                required
+                error={errors.name}
+                id="enquiry-name"
+              >
                 <input
                   id="enquiry-name"
                   ref={firstInputRef}
                   type="text"
                   placeholder="Your full name"
                   value={name}
-                  onChange={(e) => { setName(e.target.value); setErrors((er) => ({ ...er, name: "" })); }}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    setErrors((er) => ({ ...er, name: "" }));
+                  }}
                   className={inputClass(!!errors.name)}
                 />
               </Field>
 
               {/* Location */}
-              <Field label="Location" required error={errors.location} id="enquiry-location">
+              <Field
+                label="Location"
+                required
+                error={errors.location}
+                id="enquiry-location"
+              >
                 <input
                   id="enquiry-location"
                   type="text"
                   placeholder="City / State"
                   value={location}
-                  onChange={(e) => { setLocation(e.target.value); setErrors((er) => ({ ...er, location: "" })); }}
+                  onChange={(e) => {
+                    setLocation(e.target.value);
+                    setErrors((er) => ({ ...er, location: "" }));
+                  }}
                   className={inputClass(!!errors.location)}
                 />
               </Field>
 
               {/* Product dropdown checkbox */}
               <div>
-                <label className="mb-1.5 block text-sm font-semibold" style={{ color: "var(--on-surface)" }}>
+                <label
+                  className="mb-1.5 block text-sm font-semibold"
+                  style={{ color: "var(--on-surface)" }}
+                >
                   Products <span style={{ color: "var(--tertiary)" }}>*</span>
                 </label>
                 <div ref={dropdownRef} className="relative">
@@ -296,30 +357,37 @@ export default function EnquiryModal({
                         : "focus:ring-green-300"
                     }`}
                     style={{
-                      borderColor: errors.products ? "#f87171" : "var(--outline-variant)",
+                      borderColor: errors.products
+                        ? "#f87171"
+                        : "var(--outline-variant)",
                       backgroundColor: "var(--surface-container-low)",
-                      color: selectedIds.length > 0 ? "var(--on-surface)" : "var(--on-surface-variant)",
+                      color:
+                        selectedIds.length > 0
+                          ? "var(--on-surface)"
+                          : "var(--on-surface-variant)",
                     }}
                     aria-haspopup="listbox"
                     aria-expanded={dropdownOpen}
                   >
                     <span className="flex flex-wrap gap-1">
-                      {selectedIds.length === 0 ? (
-                        "Select products…"
-                      ) : (
-                        selectedProducts.map((p) => (
-                          <span
-                            key={p.id}
-                            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium text-white"
-                            style={{ backgroundColor: "var(--primary)" }}
-                          >
-                            {p.name}
-                          </span>
-                        ))
-                      )}
+                      {selectedIds.length === 0
+                        ? "Select products…"
+                        : selectedProducts.map((p) => (
+                            <span
+                              key={p.id}
+                              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium text-white"
+                              style={{ backgroundColor: "var(--primary)" }}
+                            >
+                              {p.name}
+                            </span>
+                          ))}
                     </span>
                     <Icon
-                      name={dropdownOpen ? "keyboard_arrow_up" : "keyboard_arrow_down"}
+                      name={
+                        dropdownOpen
+                          ? "keyboard_arrow_up"
+                          : "keyboard_arrow_down"
+                      }
                       className="ml-2 shrink-0 !text-base"
                     />
                   </button>
@@ -349,10 +417,15 @@ export default function EnquiryModal({
                               id={`product-check-${p.id}`}
                               type="checkbox"
                               checked={checked}
-                              onChange={() => { toggleProduct(p.id); setErrors((er) => ({ ...er, products: "" })); }}
+                              onChange={() => {
+                                toggleProduct(p.id);
+                                setErrors((er) => ({ ...er, products: "" }));
+                              }}
                               className="h-4 w-4 rounded accent-green-700"
                             />
-                            <span style={{ color: "var(--on-surface)" }}>{p.name}</span>
+                            <span style={{ color: "var(--on-surface)" }}>
+                              {p.name}
+                            </span>
                             <span
                               className="ml-auto text-[10px] uppercase tracking-wider"
                               style={{ color: "var(--on-surface-variant)" }}
@@ -371,8 +444,12 @@ export default function EnquiryModal({
               {/* Number of items — dynamic per product */}
               {selectedProducts.length > 0 && (
                 <div>
-                  <label className="mb-1.5 block text-sm font-semibold" style={{ color: "var(--on-surface)" }}>
-                    Number of Items <span style={{ color: "var(--tertiary)" }}>*</span>
+                  <label
+                    className="mb-1.5 block text-sm font-semibold"
+                    style={{ color: "var(--on-surface)" }}
+                  >
+                    Number of Items{" "}
+                    <span style={{ color: "var(--tertiary)" }}>*</span>
                   </label>
                   <div className="flex flex-col gap-3">
                     {selectedProducts.map((p) => (
@@ -390,13 +467,18 @@ export default function EnquiryModal({
                           placeholder="Qty"
                           value={quantities[p.id] ?? ""}
                           onChange={(e) => {
-                            setQuantities((q) => ({ ...q, [p.id]: e.target.value }));
+                            setQuantities((q) => ({
+                              ...q,
+                              [p.id]: e.target.value,
+                            }));
                             setErrors((er) => ({ ...er, [`qty_${p.id}`]: "" }));
                           }}
                           className={`${inputClass(!!errors[`qty_${p.id}`])} max-w-[120px]`}
                         />
                         {errors[`qty_${p.id}`] && (
-                          <span className="text-xs text-red-500">{errors[`qty_${p.id}`]}</span>
+                          <span className="text-xs text-red-500">
+                            {errors[`qty_${p.id}`]}
+                          </span>
                         )}
                       </div>
                     ))}
@@ -405,34 +487,52 @@ export default function EnquiryModal({
               )}
 
               {/* Reason for purchase */}
-              <Field label="Reason for Purchase" required error={errors.reason} id="enquiry-reason">
+              <Field
+                label="Reason for Purchase"
+                required
+                error={errors.reason}
+                id="enquiry-reason"
+              >
                 <textarea
                   id="enquiry-reason"
                   rows={3}
                   placeholder="E.g. Wedding favours, corporate gifting, home décor…"
                   value={reason}
-                  onChange={(e) => { setReason(e.target.value); setErrors((er) => ({ ...er, reason: "" })); }}
+                  onChange={(e) => {
+                    setReason(e.target.value);
+                    setErrors((er) => ({ ...er, reason: "" }));
+                  }}
                   className={`${inputClass(!!errors.reason)} resize-none`}
                 />
               </Field>
 
               {/* Mobile number + WhatsApp toggle */}
               <div>
-                <label className="mb-1.5 block text-sm font-semibold" style={{ color: "var(--on-surface)" }}>
-                  Mobile Number <span style={{ color: "var(--tertiary)" }}>*</span>
+                <label
+                  className="mb-1.5 block text-sm font-semibold"
+                  style={{ color: "var(--on-surface)" }}
+                >
+                  Mobile Number{" "}
+                  <span style={{ color: "var(--tertiary)" }}>*</span>
                 </label>
                 <div className="relative">
                   <input
                     id="enquiry-mobile"
                     type="tel"
                     value={mobile}
-                    onChange={(e) => { setMobile(e.target.value); setErrors((er) => ({ ...er, mobile: "" })); }}
+                    onChange={(e) => {
+                      setMobile(e.target.value);
+                      setErrors((er) => ({ ...er, mobile: "" }));
+                    }}
                     className={`${inputClass(!!errors.mobile)}`}
                   />
                 </div>
                 {errors.mobile && <ErrMsg msg={errors.mobile} />}
                 {!errors.mobile && (
-                  <p className="mt-1 flex items-center gap-1 text-xs" style={{ color: "var(--on-surface-variant)" }}>
+                  <p
+                    className="mt-1 flex items-center gap-1 text-xs"
+                    style={{ color: "var(--on-surface-variant)" }}
+                  >
                     <Icon name="info" className="!text-sm" />
                     Please provide a WhatsApp number for faster communication.
                   </p>
@@ -446,14 +546,20 @@ export default function EnquiryModal({
         {!submitted && (
           <div
             className="flex items-center justify-between gap-3 border-t px-6 py-4"
-            style={{ borderColor: "var(--outline-variant)", backgroundColor: "var(--surface-container-low)" }}
+            style={{
+              borderColor: "var(--outline-variant)",
+              backgroundColor: "var(--surface-container-low)",
+            }}
           >
             <button
               id="enquiry-cancel"
               type="button"
               onClick={onClose}
               className="rounded-xl border px-5 py-2.5 text-sm font-semibold transition-all hover:bg-gray-50 active:scale-95"
-              style={{ borderColor: "var(--outline-variant)", color: "var(--on-surface-variant)" }}
+              style={{
+                borderColor: "var(--outline-variant)",
+                color: "var(--on-surface-variant)",
+              }}
             >
               Cancel
             </button>
@@ -465,7 +571,10 @@ export default function EnquiryModal({
               className={`flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all ${isSubmitting ? "opacity-70 cursor-not-allowed" : "hover:opacity-90 active:scale-95"}`}
               style={{ backgroundColor: "var(--primary)" }}
             >
-              <Icon name={isSubmitting ? "hourglass_empty" : "send"} className="!text-base" />
+              <Icon
+                name={isSubmitting ? "hourglass_empty" : "send"}
+                className="!text-base"
+              />
               {isSubmitting ? "Sending..." : "Send Enquiry"}
             </button>
           </div>
@@ -491,7 +600,11 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold" style={{ color: "var(--on-surface)" }}>
+      <label
+        htmlFor={id}
+        className="mb-1.5 block text-sm font-semibold"
+        style={{ color: "var(--on-surface)" }}
+      >
         {label}
         {required && <span style={{ color: "var(--tertiary)" }}> *</span>}
       </label>
@@ -514,8 +627,6 @@ function inputClass(hasError: boolean) {
   return [
     "w-full rounded-xl border px-3 py-2.5 text-sm transition-all",
     "focus:outline-none focus:ring-2 focus:ring-offset-1",
-    hasError
-      ? "border-red-400 focus:ring-red-300"
-      : "focus:ring-green-300",
+    hasError ? "border-red-400 focus:ring-red-300" : "focus:ring-green-300",
   ].join(" ");
 }
