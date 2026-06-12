@@ -36,9 +36,9 @@ export default function EnquiryModal({
   const [quantities, setQuantities] = useState<Record<number, string>>({});
   const [reason, setReason] = useState("");
   const [mobile, setMobile] = useState("");
-  const [isWhatsapp, setIsWhatsapp] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -111,17 +111,45 @@ export default function EnquiryModal({
     return errs;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errs = validate();
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
     setErrors({});
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    const payload = {
+      type: "enquiry",
+      name,
+      location,
+      products: selectedProducts.map(p => ({
+        name: p.name,
+        qty: quantities[p.id] || "1"
+      })),
+      reason,
+      mobile
+    };
+
+    try {
+      await fetch("https://script.google.com/macros/s/AKfycbzpueATo2Hht3y8x6_jT8qSDBjca0opDyqUkVlIlDN0hThA9pMyvTlBsRqQOx-jB1hV/exec", {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      setSubmitted(true);
+    } catch (error) {
+      console.error("Submission error", error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setName(""); setLocation(""); setSelectedIds([]); setQuantities({});
-    setReason(""); setMobile(""); setIsWhatsapp(true); setErrors({});
+    setReason(""); setMobile(""); setErrors({});
     setSubmitted(false);
   };
 
@@ -214,8 +242,7 @@ export default function EnquiryModal({
               </h3>
               <p style={{ color: "var(--on-surface-variant)" }} className="text-sm leading-relaxed">
                 Thank you, <strong>{name}</strong>! We've received your enquiry and will reach
-                out{isWhatsapp ? " on WhatsApp" : ""} to{" "}
-                <strong>{mobile}</strong> shortly.
+                out to <strong>{mobile}</strong> shortly.
               </p>
               <button
                 id="enquiry-new-enquiry"
@@ -398,42 +425,16 @@ export default function EnquiryModal({
                   <input
                     id="enquiry-mobile"
                     type="tel"
-                    placeholder="+91 98765 43210"
                     value={mobile}
                     onChange={(e) => { setMobile(e.target.value); setErrors((er) => ({ ...er, mobile: "" })); }}
-                    className={`${inputClass(!!errors.mobile)} pr-36`}
+                    className={`${inputClass(!!errors.mobile)}`}
                   />
-                  {/* WhatsApp pill toggle */}
-                  <button
-                    id="enquiry-whatsapp-toggle"
-                    type="button"
-                    onClick={() => setIsWhatsapp((v) => !v)}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-all"
-                    style={{
-                      backgroundColor: isWhatsapp ? "#25D366" : "var(--surface-variant)",
-                      color: isWhatsapp ? "#ffffff" : "var(--on-surface-variant)",
-                    }}
-                    title="Toggle WhatsApp availability"
-                    aria-pressed={isWhatsapp}
-                  >
-                    {/* WhatsApp SVG icon */}
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-3.5 w-3.5"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-                      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.126 1.531 5.856L0 24l6.306-1.506A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.002-1.369l-.357-.213-3.743.893.942-3.645-.234-.374A9.798 9.798 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.429 0 9.818 4.388 9.818 9.818 0 5.429-4.389 9.818-9.818 9.818z" />
-                    </svg>
-                    {isWhatsapp ? "WhatsApp ✓" : "WhatsApp?"}
-                  </button>
                 </div>
                 {errors.mobile && <ErrMsg msg={errors.mobile} />}
-                {isWhatsapp && !errors.mobile && (
-                  <p className="mt-1 flex items-center gap-1 text-xs" style={{ color: "#25D366" }}>
-                    <Icon name="check_circle" className="!text-sm" />
-                    We'll reach out on WhatsApp
+                {!errors.mobile && (
+                  <p className="mt-1 flex items-center gap-1 text-xs" style={{ color: "var(--on-surface-variant)" }}>
+                    <Icon name="info" className="!text-sm" />
+                    Please provide a WhatsApp number for faster communication.
                   </p>
                 )}
               </div>
@@ -460,11 +461,12 @@ export default function EnquiryModal({
               id="enquiry-submit"
               type="submit"
               form="enquiry-form"
-              className="flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:opacity-90 active:scale-95"
+              disabled={isSubmitting}
+              className={`flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all ${isSubmitting ? "opacity-70 cursor-not-allowed" : "hover:opacity-90 active:scale-95"}`}
               style={{ backgroundColor: "var(--primary)" }}
             >
-              <Icon name="send" className="!text-base" />
-              Send Enquiry
+              <Icon name={isSubmitting ? "hourglass_empty" : "send"} className="!text-base" />
+              {isSubmitting ? "Sending..." : "Send Enquiry"}
             </button>
           </div>
         )}
