@@ -183,12 +183,12 @@ const testimonials = [
   {
     quote:
       "Finding plastic-free storage that looks this good is a game changer. The organizers fit perfectly in my modern home décor. Highly recommended for home lovers.",
-    author: "— Marcus T., London",
+    author: "— Vikram A., Tirunelveli",
   },
   {
     quote:
       "Ordered 500 gift boxes for our corporate gala. The custom branding was subtle and professional. The EcoTribers team was fantastic to work with!",
-    author: "— Sarah L., Event Planner",
+    author: "— Naveen J., Chennai",
   },
 ];
 
